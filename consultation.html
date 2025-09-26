@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>درخواست مشاوره | محمد صادق باقری</title>
+    <meta name="description" content="فرم درخواست مشاوره برای دانش‌آموزان، والدین و مدارس.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <meta name="keywords" content="رزرو تست هوش, استعدادیابی, مشاوره انتخاب رشته, فرم مشاوره, تماس مشاوره">
+    <link rel="icon" href="assets/img/favicon.png" type="image/png">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/">MSB</a>
+            <nav class="nav" aria-label="ناوبری اصلی">
+                <button class="nav-toggle" aria-expanded="false" aria-controls="primary-menu">☰</button>
+                <ul id="primary-menu" class="menu">
+                    <li><a href="/">خانه</a></li>
+                    <li><a href="about.html">درباره من</a></li>
+                    <li><a href="services.html">خدمات</a></li>
+                    <li><a href="consultation.html" class="btn btn-primary" aria-current="page">درخواست مشاوره</a></li>
+                    <li><a href="team.html">تیم</a></li>
+                    <li><a href="projects.html">پروژه‌ها</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+            <h1 class="reveal">درخواست مشاوره و رزرو تست هوش</h1>
+            <p class="reveal">فرایند مشاوره شامل ارزیابی اولیه، تعیین هدف و ارائه نقشه راه است. برای رزرو تست استاندارد هوش (دارای مجوز وزارت علوم) یا مشاوره انتخاب رشته، فرم زیر را تکمیل کنید.</p>
+
+            <form class="reveal" id="consult-form" action="https://formsubmit.co/ajax" method="POST" novalidate>
+                <div class="grid-2">
+                    <label>
+                        نام و نام خانوادگی
+                        <input type="text" name="name" required placeholder="مثلاً: علی رضایی">
+                    </label>
+                    <label>
+                        شماره تماس
+                        <input type="tel" name="phone" required placeholder="0912xxxxxxx" pattern="^[0-9\-\+\s]{8,15}$" inputmode="tel">
+                    </label>
+                </div>
+                <div class="grid-2">
+                    <label>
+                        ایمیل
+                        <input type="email" name="email" required placeholder="you@example.com">
+                    </label>
+                    <label>
+                        ترجیح زمان جلسه
+                        <input type="datetime-local" name="preferred_datetime" required>
+                    </label>
+                </div>
+                <div class="grid-2">
+                    <label>
+                        نوع درخواست
+                        <select name="type" required>
+                            <option value="تست هوش">تست هوش</option>
+                            <option value="مشاوره انتخاب رشته">مشاوره انتخاب رشته</option>
+                            <option value="سایر">سایر</option>
+                        </select>
+                    </label>
+                    <label>
+                        موضوع
+                        <input type="text" name="subject" required placeholder="موضوع درخواست">
+                    </label>
+                </div>
+                <label>
+                    توضیحات
+                    <textarea name="message" rows="6" required placeholder="لطفاً شرح مختصری از نیاز خود بنویسید..."></textarea>
+                </label>
+                <div class="cta-group">
+                    <button class="btn btn-secondary" type="submit">ارسال درخواست</button>
+                    <a class="btn btn-ghost" href="tel:09129449820">تماس تلفنی</a>
+                </div>
+                <input type="hidden" name="_captcha" value="false">
+            </form>
+
+            <div id="form-status" role="status" aria-live="polite" style="margin-top:16px"></div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <strong>محمد صادق باقری</strong>
+                <p>مشاور آموزشی و علمی</p>
+            </div>
+            <nav aria-label="پیوندهای پایانی">
+                <a href="about.html">درباره</a>
+                <a href="services.html">خدمات</a>
+                <a href="projects.html">پروژه‌ها</a>
+                <a href="consultation.html" aria-current="page">مشاوره</a>
+                <a href="qrcode.html">QR کد</a>
+            </nav>
+        </div>
+        <div class="copyright">
+            <small>© <span id="year"></span></small>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js" defer></script>
+    <script>
+    const form = document.getElementById('consult-form');
+    const statusBox = document.getElementById('form-status');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        statusBox.textContent = 'در حال ارسال...';
+        try {
+          const formData = new FormData(form);
+          const res = await fetch('https://formsubmit.co/ajax/your@email.com', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: formData
+          });
+          if (res.ok) {
+            statusBox.textContent = 'درخواست با موفقیت ارسال شد. متشکرم!';
+            form.reset();
+          } else {
+            statusBox.textContent = 'خطا در ارسال. لطفاً دوباره تلاش کنید.';
+          }
+        } catch (err) {
+          statusBox.textContent = 'عدم دسترسی به سرور. بعداً مراجعه کنید.';
+        }
+      });
+    }
+    </script>
+</body>
+</html>
+
+

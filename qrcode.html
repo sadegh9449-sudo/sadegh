@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QR کد سایت | محمد صادق باقری</title>
+    <meta name="description" content="تولید QR کد پیوند به صفحه اصلی برای استفاده روی کارت ویزیت.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>main{min-height:60vh}</style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/">MSB</a>
+            <nav class="nav" aria-label="ناوبری اصلی">
+                <button class="nav-toggle" aria-expanded="false" aria-controls="primary-menu">☰</button>
+                <ul id="primary-menu" class="menu">
+                    <li><a href="/">خانه</a></li>
+                    <li><a href="about.html">درباره من</a></li>
+                    <li><a href="services.html">خدمات</a></li>
+                    <li><a href="consultation.html">مشاوره</a></li>
+                    <li><a href="team.html">تیم</a></li>
+                    <li><a href="projects.html">پروژه‌ها</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="container">
+            <h1 class="reveal">تولید QR کد سایت</h1>
+            <p class="reveal">از این QR برای هدایت کاربران کارت ویزیت به صفحه اصلی استفاده کنید. می‌توانید آدرس را ویرایش و سپس دانلود نمایید.</p>
+            <div class="grid-2 reveal">
+                <label>
+                    آدرس وب‌سایت
+                    <input type="url" id="qr-url" value="/" placeholder="https://example.com">
+                </label>
+                <div>
+                    <button id="qr-generate" class="btn btn-secondary">تولید QR</button>
+                    <a id="qr-download" class="btn btn-ghost" download="msb-qr.png">دانلود تصویر</a>
+                </div>
+            </div>
+            <div id="qr-box" class="reveal" style="margin-top:20px"></div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-contact">
+                <strong>محمد صادق باقری</strong>
+                <p>مشاور آموزشی و علمی</p>
+                <p>تلفن: <a href="tel:09129449820">09129449820</a></p>
+                <p>آدرس: تهران، دارآباد، میدان دارآباد، خیابان سبکرو، کوچه عیدی، پلاک ۳، واحد ۶</p>
+                <div class="socials">
+                    <a href="#">اینستاگرام</a>
+                    <a href="#">لینکدین</a>
+                    <a href="#">تلگرام</a>
+                </div>
+            </div>
+            <nav aria-label="پیوندهای پایانی">
+                <a href="about.html">درباره</a>
+                <a href="services.html">خدمات</a>
+                <a href="projects.html">پروژه‌ها</a>
+                <a href="consultation.html">مشاوره</a>
+                <a href="qrcode.html">QR کد</a>
+            </nav>
+        </div>
+        <div class="copyright">
+            <small>© <span id="year"></span></small>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js" defer></script>
+    <script>
+    // Lightweight QR using Google Chart API fallback or local library alternative
+    const box = document.getElementById('qr-box');
+    const urlInput = document.getElementById('qr-url');
+    const genBtn = document.getElementById('qr-generate');
+    const dl = document.getElementById('qr-download');
+    function renderQR(u){
+      const url = encodeURIComponent(u || '/');
+      const img = new Image();
+      img.alt = 'QR کد';
+      img.width = 220; img.height = 220;
+      img.src = `https://chart.googleapis.com/chart?cht=qr&chs=220x220&chl=${url}&choe=UTF-8`; // fast and reliable
+      box.innerHTML = '';
+      box.appendChild(img);
+      dl.href = img.src;
+    }
+    genBtn.addEventListener('click', ()=> renderQR(urlInput.value || '/'));
+    renderQR('/');
+    </script>
+</body>
+</html>
+
+
